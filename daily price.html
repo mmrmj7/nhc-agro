@@ -1,40 +1,378 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Product Daily Price | JEERA WHOLESALE</title>
-
+    <title>Jeera Wholesale - Freshness Guaranteed</title>
+	<link rel="icon" type="image/png" href="image/logo nhc.jpg"><link href="style.css" rel="stylesheet"></head>
+    <!-- Tailwind CSS for modern styling -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        agroGreen: '#166534',
+                        agroLightGreen: '#22c55e',
+                        agroYellow: '#eab308',
+                        agroDarkYellow: '#ca8a04',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Slideshow Animation */
+        .slide {
+			padding
+            display: flex;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .slide.active {
+            display: block;
+            opacity: 1;
+        }
+        /*nav bar */
+       *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:arial,sans-serif;
+        }
+        .site-header{
+            background-color: #078159;
+            border-bottom:2px solid #e0e0e0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0,0.05);
+        }
+        .navbar{
+            display:flex;
+            justify-content:space-betweer;
+            align-items:center
+            padding : 10px 20px;
+            max: width 1400px;
+            margin:0:auto;
+        }
 
+        /*left &right small logo and text style*/
+        .nav-left,.nav-right{
+            display:flex;
+            align-items:center;
+            gap: 10px;
+            font: size 13px;
+            color:#333;
+            font-weight:bold;
+        }
+        .logo-small{
+            height:30px;
+            object-fit: contain;
+        }
+        /* center section styleing*/
+        .nav-center{
+            display: flex;
+            align-items: center;
+            gap:40px;
+        }
+        .company-brand{
+            display:flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color:#2c3e50;
+            font-weight: bold;
+            font: size 18px;
+        }
+        .logo-main{
+            height: 45px;
+            object-fit:contain;
+        }
+        .nav-link{
+            display: flex;
+            list-style: none;
+            gap: 150px;
+        }
+        /*responsive design for smaller screens*/
+        @media(max-width:991px){
+            .navbar{
+                flex-direction:column;
+                gap: 100px;
+                padding: 15px;
+            }
+            .nav-center{
+                flex-direction: :column;
+                gap: 100px;
+                align-items: center;
+            }
+        }
+        /*booking form style*/
+        :root {
+            --primary-color: #1b4d3e;
+            --primary-hover: #14382c;
+            --accent-gold: #c69214;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border-color: green;
+            --border-radius: 6px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        /* Header Style */
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #14382c;
+            padding-bottom: 20px;
+        }
+
+        .form-header h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .form-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Form Layout Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        label .required {
+            color: #d9534f;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background-color: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(27, 77, 62, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 2fr 2fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row, .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Checkbox styling */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-color);
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        /* Table Style for Products */
+        .product-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        .product-table th, .product-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .product-table th {
+            background-color: #f1f5f9;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .add-product-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 5px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .add-product-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* Submit Button */
+        .submit-container {
+            grid-column: 1 / -1;
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .form-footer-note {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid #e9ecef;
+            padding-top: 15px;
+        }
+		
+    
+    </style>
 </head>
+<body class="bg-slate-50 font-sans text-gray-800">
+    
+    <!-- ============================= -->
+<!-- RESPONSIVE NAVBAR -->
+<!-- ============================= -->
+<body style="margin:0; padding:0;">
+<nav class="bg-agroGreen text-white fixed top-0 left-0 w-full z-50 shadow-lg">
 
+    <div class="w-full px-3 sm:px-5">
 
-<body class="bg-gray-100">
+        <div class="flex items-center justify-between min-h-20">
 
-
-<!-- =========================================================
-     NAVBAR
-========================================================= -->
-
-<nav class="fixed top-0 left-0 w-full h-20 z-50 bg-green-800 text-white shadow-lg">
-
-    <div class="w-full h-full px-3">
-
-        <div class="flex items-center justify-between h-full gap-4">
-
-
+            <!-- ============================= -->
             <!-- LEFT: GSTIN -->
+            <!-- ============================= -->
 
             <div class="hidden lg:flex items-center gap-3 flex-shrink-0">
 
-                <img src="gst logo .jpeg"
-                     alt="GST Logo"
-                     class="h-12 w-12 object-contain rounded-lg bg-white p-1">
+                <img
+                    src="image\gst logo .jpeg"
+                    alt="GST Logo"
+                    class="h-12 w-12 object-contain rounded-lg bg-white p-1">
 
                 <div class="leading-tight">
 
@@ -51,84 +389,85 @@
             </div>
 
 
-            <!-- CENTER -->
+            <!-- ============================= -->
+            <!-- CENTER: LOGO -->
+            <!-- ============================= -->
 
-            <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2 sm:gap-3">
 
+                <img
+                    src="image\logo nhc.jpg"
+                    alt="JEERA WHOLESALE Logo"
+                    class="h-12 w-12 sm:h-14 sm:w-14 object-contain rounded-xl shadow-md border-2 border-yellow-400 bg-white p-0.5">
 
-                <!-- JEERA WHOLESALE -->
+                <div class="leading-none">
 
-                <div class="flex items-center gap-3 flex-shrink-0">
+                    <span class="block text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+                        Jeera Wholesale
+                    </span>
 
-                    <img src="logo nhc.jpg"
-                         alt="JEERA WHOLESALE Logo"
-                         class="h-14 w-14 object-contain rounded-xl shadow-md border-2 border-yellow-400 bg-white p-0.5">
-
-                    <div class="leading-none">
-
-                        <span class="block text-2xl font-extrabold text-white tracking-tight">
-                            JEERA WHOLESALE
-                        </span>
-
-                        <span class="block text-sm font-bold text-amber-400 tracking-[0.25em] uppercase mt-1">
-                            JODHPUR
-                        </span>
-
-                    </div>
-
-                </div>
-
-
-                <!-- NAV LINKS -->
-
-                <div class="hidden xl:flex items-center gap-5 text-sm font-semibold whitespace-nowrap">
-
-                    <a href="index.html"
-                       class="hover:text-yellow-300 transition">
-                        Home
-                    </a>
-
-                    <a href="daily price.html"
-                       class="hover:text-yellow-300 transition">
-                        Daily Price
-                    </a>
-
-                    <a href="index.html#booking"
-                       class="hover:text-yellow-300 transition">
-                        Booking
-                    </a>
-
-                    <a href="TRANSPORT.html"
-                       class="hover:text-yellow-300 transition">
-                        Transport
-                    </a>
-
-                    <a href="https://wa.me/+917300083578"
-                       class="hover:text-yellow-300 transition">
-                        WhatsApp
-                    </a>
-
-                    <a href="BRANCH.html"
-                       class="hover:text-yellow-300 transition">
-                        Branches
-                    </a>
-
-                    <a href="#catalogues"
-                       class="hover:text-yellow-300 transition">
-                        Catalogues
-                    </a>
-
-                    <a href="#complaint"
-                       class="hover:text-yellow-300 transition">
-                        Complain Desk
-                    </a>
+                    <span class="block text-xs sm:text-sm font-bold text-amber-400 tracking-[0.25em] uppercase mt-1">
+                        JODHPUR
+                    </span>
 
                 </div>
 
             </div>
 
 
+            <!-- ============================= -->
+            <!-- DESKTOP MENU -->
+            <!-- ============================= -->
+
+            <div class="hidden xl:flex items-center gap-5 text-sm font-semibold whitespace-nowrap">
+
+                <a href="index.html"
+                   class="hover:text-agroYellow transition">
+                    Home
+                </a>
+
+                <a href="daily price.html"
+                   class="hover:text-agroYellow transition">
+                    Daily Price
+                </a>
+
+                <a href="#booking"
+                   class="hover:text-agroYellow transition">
+                    Booking
+                </a>
+
+                <a href="TRANSPORT.html"
+                   class="hover:text-agroYellow transition">
+                    Transport
+                </a>
+
+                <a href="https://wa.me/917300083578"
+                   target="_blank"
+                   class="hover:text-agroYellow transition">
+                    WhatsApp
+                </a>
+
+                <a href="BRANCH.html"
+                   class="hover:text-agroYellow transition">
+                    Branches
+                </a>
+
+                <a href="#catalogues"
+                   class="hover:text-agroYellow transition">
+                    Catalogues
+                </a>
+
+                <a href="#complaint"
+                   class="hover:text-agroYellow transition">
+                    Complaint Desk
+                </a>
+
+            </div>
+
+
+            <!-- ============================= -->
             <!-- RIGHT: FSSAI -->
+            <!-- ============================= -->
 
             <div class="hidden lg:flex items-center gap-3 flex-shrink-0">
 
@@ -144,20 +483,15 @@
 
                 </div>
 
-                <img src="FSSAI LOGO"
-                     alt="FSSAI Logo"
-                     class="h-12 w-12 object-contain rounded-lg bg-white p-1">
+                <img
+                    src="image\FSSAI LOGO"
+                    alt="FSSAI Logo"
+                    class="h-12 w-12 object-contain rounded-lg bg-white p-1">
 
             </div>
 
 
-        </div>
-
-    </div>
-
-</nav>
-
-<!-- ============================= -->
+            <!-- ============================= -->
             <!-- MOBILE 3-LINE MENU BUTTON -->
             <!-- ============================= -->
 
@@ -450,154 +784,6 @@
 
 </body>
 
-
-<!-- =========================================================
-     PAGE HEADING
-========================================================= -->
-
-<header class="bg-green-800 text-white p-10 text-center pt-28">
-
-    <h1 class="text-3xl font-bold">
-        Our Product Daily Price
-    </h1>
-
-    <p class="text-yellow-400 mt-2">
-        <b>Premium Quality Agro Products</b>
-    </p>
-
-</header>
-
-
-
-<!-- =========================================================
-     DAILY PRICE CARDS
-========================================================= -->
-
-<div class="max-w-6xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-6">
-
-
-    <!-- =====================================================
-         JEERA
-    ====================================================== -->
-
-    <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-green-600">
-
-        <h2 class="text-2xl font-bold text-green-800 mb-4">
-            Jeera (Cumin)
-        </h2>
-
-        <img src="jeera.png"
-             alt="Jeera"
-             height="100"
-             width="100"
-             class="mx-auto mb-4">
-
-        <ul class="space-y-2 text-gray-700">
-
-            <li class="flex items-center">
-
-                <span class="w-2 h-2 bg-yellow-500 rounded-full mr-2"></span>
-
-                Singapore 99 &nbsp; Rs &nbsp;
-
-                <span id="jeera-singapore">---</span>
-
-                /-
-
-            </li>
-
-
-            <li class="flex items-center">
-
-                <span class="w-2 h-2 bg-yellow-500 rounded-full mr-2"></span>
-
-                European 99 &nbsp; Rs &nbsp;
-
-                <span id="jeera-european">---</span>
-
-                /-
-
-            </li>
-
-
-            <li class="flex items-center">
-
-                <span class="w-2 h-2 bg-yellow-500 rounded-full mr-2"></span>
-
-                Super Bold &nbsp; Rs &nbsp;
-
-                <span id="jeera-superbold">---</span>
-
-                /-
-
-            </li>
-
-        </ul>
-
-    </div>
-
-
-
-    <!-- =====================================================
-         SAUFF
-    ====================================================== -->
-
-    <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-green-600">
-
-        <h2 class="text-2xl font-bold text-green-800 mb-4">
-            Sauff (Fennel)
-        </h2>
-
-        <img src="sauff.jpg"
-             alt="Sauff"
-             height="100"
-             width="100"
-             class="mx-auto mb-4">
-
-        <ul class="space-y-2 text-gray-700">
-
-
-            <li class="flex items-center">
-
-                <span class="w-2 h-2 bg-yellow-500 rounded-full mr-2"></span>
-
-                Regular Sortex &nbsp; Rs &nbsp;
-
-                <span id="sauff-regular">---</span>
-
-                /-
-
-            </li>
-
-
-            <li class="flex items-center">
-
-                <span class="w-2 h-2 bg-yellow-500 rounded-full mr-2"></span>
-
-                Green Pan Natural &nbsp; Rs &nbsp;
-
-                <span id="sauff-green">---</span>
-
-                /-
-
-            </li>
-
-
-            <li class="flex items-center">
-
-                <span class="w-2 h-2 bg-yellow-500 rounded-full mr-2"></span>
-
-                European 99 &nbsp; Rs &nbsp;
-
-                <span id="sauff-european">---</span>
-
-                /-
-
-            </li>
-
-        </ul>
-
-    </div>
 
 
 
